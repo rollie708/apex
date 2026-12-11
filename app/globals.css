@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/*
+  Apex design tokens
+  ------------------
+  Paper    #F4F5F7  page background, cool light gray
+  Surface  #FFFFFF  panels
+  Ink      #16181D  primary text
+  Graphite #5F636B  secondary text
+  Mist     #9A9EA6  tertiary text, axis labels
+  Line     #E6E8EB  hairlines
+  Accent   #2F3BD6  "survey blue" — the one strong color: actions, the curve, focus
+
+  Revenue split colors (validated for CVD separation; always shown with labels):
+  creator #2F3BD6, holders #1A9E86, protocol #E8A33D
+*/
+
+@theme {
+  --font-sans: "Mona Sans", "Mona Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-paper: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #16181d;
+  --color-graphite: #5f636b;
+  --color-mist: #9a9ea6;
+  --color-line: #e6e8eb;
+  --color-line-strong: #d4d7dc;
+  --color-wash: #eceef1;
+
+  --color-accent: #2f3bd6;
+  --color-accent-strong: #2530b3;
+  --color-accent-soft: #eceefd;
+
+  --color-up: #11935a;
+  --color-down: #d6453a;
+
+  --color-creator: #2f3bd6;
+  --color-holders: #1a9e86;
+  --color-protocol: #e8a33d;
+
+  --radius-panel: 1.5rem;
+  --radius-card: 1.125rem;
+  --radius-field: 0.875rem;
+
+  --shadow-lift: 0 1px 2px rgb(22 24 29 / 0.04), 0 8px 24px -12px rgb(22 24 29 / 0.12);
+  --shadow-pop: 0 2px 4px rgb(22 24 29 / 0.04), 0 24px 48px -16px rgb(22 24 29 / 0.22);
+
+  --text-display: 5.25rem;
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: 3.5rem;
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.03em;
+  --text-headline: 2.25rem;
+  --text-headline--line-height: 1.08;
+  --text-headline--letter-spacing: -0.022em;
+  --text-figure: 2.75rem;
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.03em;
+
+  --animate-draw: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-row-in: row-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-toast-in: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-sheet-in: sheet-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-dialog-in: dialog-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-spin-slow: spin 1.4s linear infinite;
+
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes row-in {
+    from { opacity: 0; transform: translateY(-6px); background-color: var(--color-accent-soft); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(17 147 90 / 0.35); }
+    50% { box-shadow: 0 0 0 5px rgb(17 147 90 / 0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sheet-in {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes shimmer {
+    0% { opacity: 1; }
+    50% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+}
+
+/* Mona Sans has a width axis (75–125). Wider cuts carry headlines and figures. */
+@utility wide {
+  font-stretch: 112%;
+}
+@utility wider {
+  font-stretch: 122%;
+}
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100dvh;
+  }
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Range input used for the fee split */
+.apex-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+}
+.apex-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.apex-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.apex-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  box-shadow: var(--shadow-lift);
+}
+.apex-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
